@@ -48,12 +48,21 @@ Fibonacci_Java/
 ├── build.xml
 ├── manifest.mf
 ├── nbproject/       # NetBeans project configuration
-└── src/             # Main and contributed Java examples
+├── src/             # Main and contributed Java examples
+└── test/fibo/       # Dependency-free regression checks
 ```
 
 ## Tests
 
-No automated test source directory or test framework is currently configured in the project properties. Compile the Ant project to check the configured application sources; individual contributed examples may need to be compiled separately because they are not one application.
+The regression checks for the configured `fibo.Fibonacci` implementation use no external test framework. From the repository root, compile and run them with JDK 8 or later:
+
+```bash
+mkdir -p build/test-classes
+javac -source 8 -target 8 -d build/test-classes src/fibo/Fibonacci.java test/fibo/FibonacciTest.java
+java -cp build/test-classes fibo.FibonacciTest
+```
+
+The test program exits with an `AssertionError` when an expected value differs and prints a success message when all checks pass. These checks cover base cases, known sequence values, and repeated access to the memoized result. The separate contributed examples are not covered by this test.
 
 ## License
 
